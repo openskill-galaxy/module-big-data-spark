@@ -1,9 +1,9 @@
 [
   {
     "id": "mod-big-data-spark-exam-1",
-    "slug": "final-exam",
-    "title": "大数据与Spark基础 核心期末综合自测",
-    "summary": "全面检验您对 大数据与Spark基础 所有阶段知识体系的掌握程度。",
+    "slug": "basic-exam",
+    "title": "大数据与Spark基础 基础入门测验",
+    "summary": "覆盖 HDFS 架构、Hadoop 组件与 Spark 基本概念的入门自测。",
     "difficulty": "easy",
     "questionIds": [
       "mod-big-data-spark-q-1",
@@ -11,21 +11,54 @@
       "mod-big-data-spark-q-3",
       "mod-big-data-spark-q-4",
       "mod-big-data-spark-q-5",
-      "mod-big-data-spark-q-6"
+      "mod-big-data-spark-q-6",
+      "mod-big-data-spark-q-19",
+      "mod-big-data-spark-q-20",
+      "mod-big-data-spark-q-21"
     ],
-    "timeLimitMinutes": 60,
+    "timeLimitMinutes": 15,
     "passingScore": 60
   },
   {
     "id": "mod-big-data-spark-exam-2",
-    "slug": "basic-exam",
-    "title": "大数据与Spark基础 基础概念快速评估",
-    "summary": "针对核心基础概念的摸底评估，题目精炼。",
-    "difficulty": "easy",
+    "slug": "advanced-exam",
+    "title": "大数据与Spark基础 进阶强化测验",
+    "summary": "聚焦 Stage 划分、Shuffle 优化、Hive 分区与 YARN 调度的进阶训练。",
+    "difficulty": "medium",
     "questionIds": [
-      "mod-big-data-spark-q-1",
-      "mod-big-data-spark-q-2",
-      "mod-big-data-spark-q-3"
+      "mod-big-data-spark-q-7",
+      "mod-big-data-spark-q-8",
+      "mod-big-data-spark-q-9",
+      "mod-big-data-spark-q-10",
+      "mod-big-data-spark-q-11",
+      "mod-big-data-spark-q-12",
+      "mod-big-data-spark-q-15",
+      "mod-big-data-spark-q-16",
+      "mod-big-data-spark-q-22",
+      "mod-big-data-spark-q-23"
+    ],
+    "timeLimitMinutes": 25,
+    "passingScore": 60
+  },
+  {
+    "id": "mod-big-data-spark-exam-3",
+    "slug": "final-exam",
+    "title": "大数据与Spark基础 综合模拟考试",
+    "summary": "从存储、计算到调优部署的全链路综合模拟，检验大数据体系整体掌握度。",
+    "difficulty": "hard",
+    "questionIds": [
+      "mod-big-data-spark-q-3",
+      "mod-big-data-spark-q-7",
+      "mod-big-data-spark-q-9",
+      "mod-big-data-spark-q-10",
+      "mod-big-data-spark-q-13",
+      "mod-big-data-spark-q-14",
+      "mod-big-data-spark-q-15",
+      "mod-big-data-spark-q-17",
+      "mod-big-data-spark-q-18",
+      "mod-big-data-spark-q-22",
+      "mod-big-data-spark-q-23",
+      "mod-big-data-spark-q-24"
     ],
     "timeLimitMinutes": 30,
     "passingScore": 60
