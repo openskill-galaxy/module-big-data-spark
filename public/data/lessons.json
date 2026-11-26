@@ -3,66 +3,109 @@
     "id": "mod-big-data-spark-l-1",
     "courseId": "mod-big-data-spark-c-1",
     "order": 1,
-    "title": "大数据与Spark基础 环境依赖搭建与运行机制",
+    "title": "HDFS 的存储与容错",
     "slug": "lesson-1-1",
-    "summary": "了解平台运行依赖、环境参数配置以及本地运行引导流程。",
-    "contentMarkdown": "# 大数据与Spark基础 环境依赖搭建与运行机制\n          \n## 1. 概述与背景\n在进行 `大数据与Spark基础` 的开发实践中，`大数据与Spark基础 环境依赖搭建与运行机制` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 大数据与Spark基础 生产实践示例\nconsole.log(\"Initializing 大数据与Spark基础 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括HDFS、Hadoop、容错机制。",
+    "contentMarkdown": "## 例题1 · Hadoop\n\nHDFS 的默认数据块（Block）设计得较大（如 128MB），主要目的是什么？\n\n- A. 减少寻址开销占比，使传输时间主导整体读取时间，适合大文件顺序读\n- B. 为了节省 NameNode 的磁盘空间\n- C. 块越大数据压缩率越高\n- D. 为了支持对小文件的高效随机写\n\n**参考答案**　A\n\nHDFS 面向大文件批处理场景，大块设计让磁盘寻址时间在整体读取时间中占比极小，吞吐量最大化；同时块数减少也降低了 NameNode 内存中元数据的数量（元数据存在内存而非磁盘，B 表述不准确）。HDFS 不适合小文件和随机写场景，D 错误；块大小与压缩率无直接关系，C 错误。\n\n## 例题2 · 容错机制\n\n关于 HDFS 副本机制与容错，下列说法正确的有？（多选）\n\n- A. 默认副本因子为 3，经典放置策略会兼顾本机架与跨机架的均衡\n- B. DataNode 通过心跳向 NameNode 汇报状态，超时未心跳会被标记为失效\n- C. 某 DataNode 宕机后，其上的数据一定永久丢失且无法恢复\n- D. NameNode 检测到副本数不足时，会调度其他 DataNode 补齐副本\n\n**参考答案**　A、B、D\n\nHDFS 默认 3 副本，放置策略兼顾写入性能与机架级容错（如一副本在本地节点、一副本在同机架另一节点、一副本在其他机架）；DataNode 依靠周期心跳与块汇报维持存活状态；副本不足时 NameNode 自动触发复制补齐。因此 C 错误——只要其他副本存活，数据不会丢失，这正是副本机制的意义。",
+    "knowledgePoints": [
+      "sp-kp-0003",
+      "sp-kp-0002"
+    ],
+    "estimatedMinutes": 10,
+    "practiceQuestionIds": [
+      "mod-big-data-spark-q-1",
+      "mod-big-data-spark-q-16"
+    ]
   },
   {
     "id": "mod-big-data-spark-l-2",
     "courseId": "mod-big-data-spark-c-1",
     "order": 2,
-    "title": "大数据与Spark基础 配置文件覆盖与属性解析",
+    "title": "YARN 与 Spark 的部署",
     "slug": "lesson-1-2",
-    "summary": "学习多环境配置管理，利用环境变量覆盖规则进行定制开发。",
-    "contentMarkdown": "# 大数据与Spark基础 配置文件覆盖与属性解析\n          \n## 1. 概述与背景\n在进行 `大数据与Spark基础` 的开发实践中，`大数据与Spark基础 配置文件覆盖与属性解析` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 大数据与Spark基础 生产实践示例\nconsole.log(\"Initializing 大数据与Spark基础 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括YARN、Hadoop、Spark、部署模式。",
+    "contentMarkdown": "## 例题1 · Hadoop\n\nYARN 中负责单个应用的资源申请与任务调度的组件是？\n\n- A. ApplicationMaster\n- B. ResourceManager\n- C. DataNode\n- D. SecondaryNameNode\n\n**参考答案**　A\n\nYARN 采用双层调度：全局的 ResourceManager 负责整个集群的资源仲裁与分配；而每个应用启动时会先拉起一个 ApplicationMaster（如 Spark on YARN cluster 模式下 Driver 运行于 AM），由它向 RM 申请 Container 并跟踪本应用内的任务执行。DataNode 是 HDFS 存储节点；SecondaryNameNode 只协助 NameNode 合并元数据镜像，均与应用级调度无关。\n\n## 例题2 · 部署模式\n\n判断：Spark 只能运行在 YARN 集群上，无法以其他任何方式部署。\n\n**参考答案**　错误\n\n错误。Spark 支持多种运行模式：本地模式（local[*]，开发调试）、Standalone 自带集群管理器、YARN、Kubernetes（自 2.3 起支持并已成为主流选择之一），早期还支持 Mesos（现已弃用）。资源管理层是可插拔的，这正是 Spark 架构解耦设计的体现。",
+    "knowledgePoints": [
+      "sp-kp-0005",
+      "sp-kp-0002",
+      "sp-kp-0007"
+    ],
+    "estimatedMinutes": 8,
+    "practiceQuestionIds": [
+      "mod-big-data-spark-q-12",
+      "mod-big-data-spark-q-20"
+    ]
   },
   {
     "id": "mod-big-data-spark-l-3",
     "courseId": "mod-big-data-spark-c-2",
     "order": 1,
-    "title": "大数据与Spark基础 API 接口规范与数据通信",
+    "title": "RDD 的转换与计算",
     "slug": "lesson-2-1",
-    "summary": "掌握高性能交互接口设计，实现模块间高效、轻量的数据传输。",
-    "contentMarkdown": "# 大数据与Spark基础 API 接口规范与数据通信\n          \n## 1. 概述与背景\n在进行 `大数据与Spark基础` 的开发实践中，`大数据与Spark基础 API 接口规范与数据通信` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 大数据与Spark基础 生产实践示例\nconsole.log(\"Initializing 大数据与Spark基础 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括Spark、RDD、PySpark。",
+    "contentMarkdown": "## 例题1 · RDD\n\nSpark 中 Transformation（转换）与 Action（行动）操作的关键区别是？\n\n- A. Transformation 是惰性求值的，只记录血缘；Action 才真正触发作业执行\n- B. Transformation 立即执行，Action 延迟执行\n- C. 两者都会立即执行，只是返回类型不同\n- D. Transformation 只能用于数值数据，Action 只能用于字符串\n\n**参考答案**　A\n\nmap、filter、flatMap 等 Transformation 是惰性（lazy）的，只构建 RDD 血缘（lineage）与 DAG；只有遇到 count、collect、saveAsTextFile 等 Action 时，Spark 才根据 DAG 划分 Stage 并提交作业实际计算。这种设计允许引擎在执行前做整体优化。B 说反了，C、D 均错误。\n\n## 例题2 · RDD\n\n下列 PySpark 代码的输出结果是什么？\n```python\nrdd = sc.parallelize([1, 2, 3, 4, 5])\nresult = rdd.filter(lambda x: x % 2 == 0).map(lambda x: x * 10).collect()\nprint(result)\n```\n\n- A. [20, 40]\n- B. [10, 30, 50]\n- C. [2, 4]\n- D. [10, 20, 30, 40, 50]\n\n**参考答案**　A\n\nfilter 先保留偶数 [2, 4]，map 再将每个元素乘以 10 得到 [20, 40]，collect 把结果拉回 Driver。B 是筛选奇数的结果；C 遗漏了 map 步骤；D 是只做 map 不做 filter 的结果。注意 collect 会把全部数据汇聚到 Driver，生产中对大数据集应慎用。",
+    "knowledgePoints": [
+      "sp-kp-0007",
+      "sp-kp-0008"
+    ],
+    "estimatedMinutes": 8,
+    "practiceQuestionIds": [
+      "mod-big-data-spark-q-4",
+      "mod-big-data-spark-q-5"
+    ]
   },
   {
     "id": "mod-big-data-spark-l-4",
     "courseId": "mod-big-data-spark-c-2",
     "order": 2,
-    "title": "大数据与Spark基础 核心控制器与数据校验机制",
+    "title": "任务划分与 Shuffle",
     "slug": "lesson-2-2",
-    "summary": "掌握核心控制器的异常处理、拦截器配置与入参格式合法性检查。",
-    "contentMarkdown": "# 大数据与Spark基础 核心控制器与数据校验机制\n          \n## 1. 概述与背景\n在进行 `大数据与Spark基础` 的开发实践中，`大数据与Spark基础 核心控制器与数据校验机制` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 大数据与Spark基础 生产实践示例\nconsole.log(\"Initializing 大数据与Spark基础 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括Spark、调度原理、Shuffle。",
+    "contentMarkdown": "## 例题1 · 调度原理\n\nSpark 划分 Stage 的依据是什么？\n\n- A. 遇到宽依赖（Shuffle 依赖）就切分出新的 Stage\n- B. 按代码行数平均切分\n- C. 每个 Transformation 都是一个独立 Stage\n- D. 按 Executor 的数量切分\n\n**参考答案**　A\n\nDAGScheduler 从最终 RDD 反向回溯血缘：窄依赖（如 map、filter，父分区只被一个子分区消费）可以流水线化合并进同一 Stage；宽依赖（如 reduceByKey、groupByKey、join 触发的 Shuffle，父分区被多个子分区消费）必须等待上游全部完成并重新分区，因此成为 Stage 边界。B、C、D 均不是划分依据。\n\n## 例题2 · Shuffle\n\n下列哪些 Spark 算子会触发 Shuffle（宽依赖）？（多选）\n\n- A. reduceByKey\n- B. repartition\n- C. map\n- D. join（未广播的两个大 RDD 关联）\n\n**参考答案**　A、B、D\n\nreduceByKey 需按 key 重新分布数据、repartition 显式重新分区、普通 join 需把相同 key 的记录汇聚到同一分区，三者都产生宽依赖触发 Shuffle。map 是逐元素窄依赖转换，不改变分区归属，不触发 Shuffle。附注：coalesce 缩减分区数且 shuffle=false 时也不触发 Shuffle。",
+    "knowledgePoints": [
+      "sp-kp-0007",
+      "sp-kp-0014"
+    ],
+    "estimatedMinutes": 12,
+    "practiceQuestionIds": [
+      "mod-big-data-spark-q-7",
+      "mod-big-data-spark-q-15"
+    ]
   },
   {
     "id": "mod-big-data-spark-l-5",
     "courseId": "mod-big-data-spark-c-3",
     "order": 1,
-    "title": "大数据与Spark基础 缓存优化与垃圾回收调优",
+    "title": "Hive 分区与查询",
     "slug": "lesson-3-1",
-    "summary": "定位运行时的内存与缓存瓶颈，学习垃圾回收算法调优实践。",
-    "contentMarkdown": "# 大数据与Spark基础 缓存优化与垃圾回收调优\n          \n## 1. 概述与背景\n在进行 `大数据与Spark基础` 的开发实践中，`大数据与Spark基础 缓存优化与垃圾回收调优` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 大数据与Spark基础 生产实践示例\nconsole.log(\"Initializing 大数据与Spark基础 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括Hive、数据仓库、分区表。",
+    "contentMarkdown": "## 例题1 · 数据仓库\n\nHive 的本质定位，下列描述最准确的是？\n\n- A. 构建在 Hadoop 之上的数据仓库工具，把 SQL（HQL）翻译为分布式计算作业执行\n- B. 一个高并发低延迟的 OLTP 关系型数据库\n- C. 一种消息队列中间件，用于日志采集\n- D. 内存键值缓存系统，与 Redis 定位相同\n\n**参考答案**　A\n\nHive 让熟悉 SQL 的分析师能够查询 HDFS 上的海量数据：它维护表结构元数据（Metastore），将 HQL 编译为 MapReduce/Tez/Spark 作业。它面向批处理分析（OLAP），查询延迟在秒到分钟级，不支持高并发事务性读写，因此 B 错误；C 描述的是 Kafka/Flume，D 描述的是缓存系统。\n\n## 例题2 · 分区表\n\nHive 中“分区表（Partitioned Table）”的主要作用是？\n\n- A. 按分区列把数据存放到不同目录，查询时做分区裁剪，减少扫描的数据量\n- B. 自动为每个分区建立 B+ 树索引加速点查\n- C. 把表数据强制均匀分布，彻底避免数据倾斜\n- D. 为表提供事务回滚能力\n\n**参考答案**　A\n\n分区表按分区字段（最常见如 dt=2026-07-26 的日期分区）把数据组织到独立的 HDFS 目录，查询带上分区条件时只扫描相关目录（分区裁剪），是数仓中控制扫描量的最基础手段。Hive 不为分区建 B+ 树索引（B）；分区不保证数据均匀，倾斜要靠分桶/加盐等手段（C）；事务能力与分区无关（D）。",
+    "knowledgePoints": [
+      "sp-kp-0006"
+    ],
+    "estimatedMinutes": 10,
+    "practiceQuestionIds": [
+      "mod-big-data-spark-q-6",
+      "mod-big-data-spark-q-11"
+    ]
   },
   {
     "id": "mod-big-data-spark-l-6",
     "courseId": "mod-big-data-spark-c-3",
     "order": 2,
-    "title": "大数据与Spark基础 可观测性日志与分布式链路监控",
+    "title": "执行计划与数据倾斜",
     "slug": "lesson-3-2",
-    "summary": "配置全局日志收集管道，分析高负载服务下的运行指标波动。",
-    "contentMarkdown": "# 大数据与Spark基础 可观测性日志与分布式链路监控\n          \n## 1. 概述与背景\n在进行 `大数据与Spark基础` 的开发实践中，`大数据与Spark基础 可观测性日志与分布式链路监控` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 大数据与Spark基础 生产实践示例\nconsole.log(\"Initializing 大数据与Spark基础 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括Spark、数据倾斜、Spark SQL、性能优化。",
+    "contentMarkdown": "## 例题1 · 数据倾斜\n\nSpark 作业出现严重数据倾斜（个别 Task 运行远慢于其他），下列哪种手段通常无效？\n\n- A. 对热点 key 加随机前缀做两阶段聚合\n- B. 小表关联大表时改用广播（Broadcast Join）避免 Shuffle\n- C. 只把 spark.executor.memory 调大一倍，不处理数据分布问题\n- D. 提高 Shuffle 并行度并对倾斜 key 单独拆分处理\n\n**参考答案**　C\n\n数据倾斜的本质是某些 key 的数据量远超其他 key，导致对应 Task 处理时间极长。仅加大内存不改变数据分布，慢 Task 依旧慢（顶多缓解 OOM）。A 的加盐两阶段聚合、B 的广播 Join 消除 Shuffle、D 的提高并行度/倾斜 key 单独处理，都是针对根因的常规倾斜治理手段。\n\n## 例题2 · 性能优化\n\n以下 Spark SQL 查询存在性能隐患，最主要的问题是？\n```sql\nSELECT * FROM logs\nWHERE substr(dt, 1, 7) = '2026-07'\n```\n（logs 为按 dt 字符串分区的大表）\n\n- A. 对分区列套用函数导致无法分区裁剪，会扫描全部分区\n- B. SELECT * 语法在 Spark SQL 中不被支持\n- C. 字符串比较在分布式系统中无法执行\n- D. WHERE 子句必须写在 SELECT 之前\n\n**参考答案**　A\n\n对分区列 dt 使用 substr 函数后，优化器通常无法将条件下推为分区过滤，导致扫描全部分区。正确写法是范围条件：WHERE dt >= '2026-07-01' AND dt < '2026-08-01'，这样能精准裁剪出 7 月的分区。此外 SELECT * 读取全部列也不利于列裁剪（列式存储优势被浪费），但最主要的问题是分区裁剪失效。B、C、D 均为语法层面的错误说法。",
+    "knowledgePoints": [
+      "sp-kp-0007",
+      "sp-kp-0013",
+      "sp-kp-0010"
+    ],
+    "estimatedMinutes": 14,
+    "practiceQuestionIds": [
+      "mod-big-data-spark-q-9",
+      "mod-big-data-spark-q-13"
+    ]
   }
 ]

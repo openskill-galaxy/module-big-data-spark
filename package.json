@@ -2,7 +2,7 @@
   "name": "openskill-module-big-data-spark",
   "version": "1.0.0",
   "private": true,
-  "description": "OpenSkill Galaxy reusable static learning module template.",
+  "description": "面向数据工程大数据入门和AI数据平台学习者",
   "type": "module",
   "scripts": {
     "dev": "vite",

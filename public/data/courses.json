@@ -1,71 +1,65 @@
 [
   {
     "id": "mod-big-data-spark-c-1",
-    "title": "大数据与Spark基础 架构原理与初始化",
+    "title": "HDFS 的存储与容错 / YARN 与 Spark 的部署",
     "slug": "course-1",
-    "summary": "深度探索 大数据与Spark基础 的设计理念、运行架构以及初始化配置引导。",
+    "summary": "例题研习覆盖HDFS、Hadoop、容错机制、YARN、Spark、部署模式。",
     "order": 1,
     "difficulty": "easy",
-    "estimatedHours": 60,
+    "estimatedHours": 0.3,
     "lessons": [
       "mod-big-data-spark-l-1",
       "mod-big-data-spark-l-2"
     ],
     "tags": [
-      "大数据",
-      "Spark",
-      "Hadoop",
       "HDFS",
-      "Hive",
-      "Spark SQL",
-      "PySpark",
-      "数据平台"
+      "Hadoop",
+      "容错机制",
+      "YARN",
+      "Spark",
+      "部署模式"
     ]
   },
   {
     "id": "mod-big-data-spark-c-2",
-    "title": "大数据与Spark基础 核心机制与开发实战",
+    "title": "RDD 的转换与计算 / 任务划分与 Shuffle",
     "slug": "course-2",
-    "summary": "掌握 大数据与Spark基础 的核心组件、API 接口调用以及本地开发调试。",
+    "summary": "例题研习覆盖Spark、RDD、PySpark、调度原理、Shuffle。",
     "order": 2,
     "difficulty": "easy",
-    "estimatedHours": 60,
+    "estimatedHours": 0.3,
     "lessons": [
       "mod-big-data-spark-l-3",
       "mod-big-data-spark-l-4"
     ],
     "tags": [
-      "大数据",
       "Spark",
-      "Hadoop",
-      "HDFS",
-      "Hive",
-      "Spark SQL",
+      "RDD",
       "PySpark",
-      "数据平台"
+      "调度原理",
+      "Shuffle"
     ]
   },
   {
     "id": "mod-big-data-spark-c-3",
-    "title": "大数据与Spark基础 高级优化与生产部署",
+    "title": "Hive 分区与查询 / 执行计划与数据倾斜",
     "slug": "course-3",
-    "summary": "学习如何进行系统性能监控调优、高可用集群部署与数据存储。",
+    "summary": "例题研习覆盖Hive、数据仓库、分区表、Spark、数据倾斜、Spark SQL、性能优化。",
     "order": 3,
     "difficulty": "easy",
-    "estimatedHours": 60,
+    "estimatedHours": 0.4,
     "lessons": [
       "mod-big-data-spark-l-5",
       "mod-big-data-spark-l-6"
     ],
     "tags": [
-      "大数据",
-      "Spark",
-      "Hadoop",
-      "HDFS",
       "Hive",
+      "数据仓库",
+      "分区表",
+      "Spark",
+      "数据倾斜",
       "Spark SQL",
-      "PySpark",
-      "数据平台"
+      "性能优化"
     ]
   }
 ]

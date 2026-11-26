@@ -5,17 +5,37 @@
     "type": "single",
     "stem": "HDFS 的默认数据块（Block）设计得较大（如 128MB），主要目的是什么？",
     "options": [
-      {"key": "A", "text": "减少寻址开销占比，使传输时间主导整体读取时间，适合大文件顺序读"},
-      {"key": "B", "text": "为了节省 NameNode 的磁盘空间"},
-      {"key": "C", "text": "块越大数据压缩率越高"},
-      {"key": "D", "text": "为了支持对小文件的高效随机写"}
+      {
+        "key": "A",
+        "text": "减少寻址开销占比，使传输时间主导整体读取时间，适合大文件顺序读"
+      },
+      {
+        "key": "B",
+        "text": "为了节省 NameNode 的磁盘空间"
+      },
+      {
+        "key": "C",
+        "text": "块越大数据压缩率越高"
+      },
+      {
+        "key": "D",
+        "text": "为了支持对小文件的高效随机写"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "HDFS 面向大文件批处理场景，大块设计让磁盘寻址时间在整体读取时间中占比极小，吞吐量最大化；同时块数减少也降低了 NameNode 内存中元数据的数量（元数据存在内存而非磁盘，B 表述不准确）。HDFS 不适合小文件和随机写场景，D 错误；块大小与压缩率无直接关系，C 错误。",
-    "tags": ["HDFS", "Hadoop"],
+    "tags": [
+      "HDFS",
+      "Hadoop"
+    ],
     "difficulty": "easy",
     "chapter": "mod-big-data-spark-c-1",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "sp-kp-0003",
+      "sp-kp-0002"
+    ],
     "estimated_time": 2
   },
   {
@@ -24,17 +44,37 @@
     "type": "single",
     "stem": "在 Hadoop 架构中，NameNode 的核心职责是什么？",
     "options": [
-      {"key": "A", "text": "管理文件系统命名空间和数据块到 DataNode 的映射元数据"},
-      {"key": "B", "text": "实际存储所有数据块的内容"},
-      {"key": "C", "text": "执行 MapReduce 任务的 Map 阶段计算"},
-      {"key": "D", "text": "负责集群节点之间的网络路由转发"}
+      {
+        "key": "A",
+        "text": "管理文件系统命名空间和数据块到 DataNode 的映射元数据"
+      },
+      {
+        "key": "B",
+        "text": "实际存储所有数据块的内容"
+      },
+      {
+        "key": "C",
+        "text": "执行 MapReduce 任务的 Map 阶段计算"
+      },
+      {
+        "key": "D",
+        "text": "负责集群节点之间的网络路由转发"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "NameNode 是 HDFS 的元数据管理者：维护目录树、文件到块的映射、块到 DataNode 的位置信息，客户端读写前都要先与其交互。数据块实际内容存储在 DataNode 上（B）；计算由 YARN 调度的容器执行（C）；网络路由不是它的职责（D）。NameNode 单点故障问题通常通过 HA（Active/Standby + JournalNode）解决。",
-    "tags": ["Hadoop", "HDFS"],
+    "tags": [
+      "Hadoop",
+      "HDFS"
+    ],
     "difficulty": "easy",
     "chapter": "mod-big-data-spark-c-2",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "sp-kp-0002",
+      "sp-kp-0003"
+    ],
     "estimated_time": 2
   },
   {
@@ -43,17 +83,37 @@
     "type": "single",
     "stem": "Spark 相比 MapReduce 在迭代计算场景（如机器学习）中性能显著更优，最主要的原因是？",
     "options": [
-      {"key": "A", "text": "Spark 基于内存计算，中间结果可缓存在内存中，避免每轮迭代落盘"},
-      {"key": "B", "text": "Spark 使用的编程语言天生比 Java 快"},
-      {"key": "C", "text": "Spark 不需要在集群节点间传输任何数据"},
-      {"key": "D", "text": "MapReduce 无法处理超过 1GB 的数据"}
+      {
+        "key": "A",
+        "text": "Spark 基于内存计算，中间结果可缓存在内存中，避免每轮迭代落盘"
+      },
+      {
+        "key": "B",
+        "text": "Spark 使用的编程语言天生比 Java 快"
+      },
+      {
+        "key": "C",
+        "text": "Spark 不需要在集群节点间传输任何数据"
+      },
+      {
+        "key": "D",
+        "text": "MapReduce 无法处理超过 1GB 的数据"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "MapReduce 每个作业的中间结果都要写入 HDFS，多轮迭代意味着反复的磁盘 IO 与作业启动开销；Spark 用 RDD 抽象把数据缓存在内存（cache/persist），DAG 调度器还能把多个操作流水线化到同一 Stage。B 错误，Spark 核心也运行在 JVM 上；C 错误，Shuffle 仍需网络传输；D 是无稽之谈。",
-    "tags": ["Spark", "大数据"],
+    "tags": [
+      "Spark",
+      "大数据"
+    ],
     "difficulty": "easy",
     "chapter": "mod-big-data-spark-c-3",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "sp-kp-0007",
+      "sp-kp-0001"
+    ],
     "estimated_time": 2
   },
   {
@@ -62,17 +122,37 @@
     "type": "single",
     "stem": "Spark 中 Transformation（转换）与 Action（行动）操作的关键区别是？",
     "options": [
-      {"key": "A", "text": "Transformation 是惰性求值的，只记录血缘；Action 才真正触发作业执行"},
-      {"key": "B", "text": "Transformation 立即执行，Action 延迟执行"},
-      {"key": "C", "text": "两者都会立即执行，只是返回类型不同"},
-      {"key": "D", "text": "Transformation 只能用于数值数据，Action 只能用于字符串"}
+      {
+        "key": "A",
+        "text": "Transformation 是惰性求值的，只记录血缘；Action 才真正触发作业执行"
+      },
+      {
+        "key": "B",
+        "text": "Transformation 立即执行，Action 延迟执行"
+      },
+      {
+        "key": "C",
+        "text": "两者都会立即执行，只是返回类型不同"
+      },
+      {
+        "key": "D",
+        "text": "Transformation 只能用于数值数据，Action 只能用于字符串"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "map、filter、flatMap 等 Transformation 是惰性（lazy）的，只构建 RDD 血缘（lineage）与 DAG；只有遇到 count、collect、saveAsTextFile 等 Action 时，Spark 才根据 DAG 划分 Stage 并提交作业实际计算。这种设计允许引擎在执行前做整体优化。B 说反了，C、D 均错误。",
-    "tags": ["Spark", "RDD"],
+    "tags": [
+      "Spark",
+      "RDD"
+    ],
     "difficulty": "easy",
-    "chapter": "mod-big-data-spark-c-1",
-    "knowledge_points": [],
+    "chapter": "mod-big-data-spark-c-2",
+    "knowledge_points": [
+      "sp-kp-0007",
+      "sp-kp-0008"
+    ],
     "estimated_time": 2
   },
   {
@@ -81,17 +161,36 @@
     "type": "single",
     "stem": "下列 PySpark 代码的输出结果是什么？\n```python\nrdd = sc.parallelize([1, 2, 3, 4, 5])\nresult = rdd.filter(lambda x: x % 2 == 0).map(lambda x: x * 10).collect()\nprint(result)\n```",
     "options": [
-      {"key": "A", "text": "[20, 40]"},
-      {"key": "B", "text": "[10, 30, 50]"},
-      {"key": "C", "text": "[2, 4]"},
-      {"key": "D", "text": "[10, 20, 30, 40, 50]"}
+      {
+        "key": "A",
+        "text": "[20, 40]"
+      },
+      {
+        "key": "B",
+        "text": "[10, 30, 50]"
+      },
+      {
+        "key": "C",
+        "text": "[2, 4]"
+      },
+      {
+        "key": "D",
+        "text": "[10, 20, 30, 40, 50]"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "filter 先保留偶数 [2, 4]，map 再将每个元素乘以 10 得到 [20, 40]，collect 把结果拉回 Driver。B 是筛选奇数的结果；C 遗漏了 map 步骤；D 是只做 map 不做 filter 的结果。注意 collect 会把全部数据汇聚到 Driver，生产中对大数据集应慎用。",
-    "tags": ["PySpark", "RDD"],
+    "tags": [
+      "PySpark",
+      "RDD"
+    ],
     "difficulty": "easy",
     "chapter": "mod-big-data-spark-c-2",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "sp-kp-0008"
+    ],
     "estimated_time": 2
   },
   {
@@ -100,17 +199,36 @@
     "type": "single",
     "stem": "Hive 的本质定位，下列描述最准确的是？",
     "options": [
-      {"key": "A", "text": "构建在 Hadoop 之上的数据仓库工具，把 SQL（HQL）翻译为分布式计算作业执行"},
-      {"key": "B", "text": "一个高并发低延迟的 OLTP 关系型数据库"},
-      {"key": "C", "text": "一种消息队列中间件，用于日志采集"},
-      {"key": "D", "text": "内存键值缓存系统，与 Redis 定位相同"}
+      {
+        "key": "A",
+        "text": "构建在 Hadoop 之上的数据仓库工具，把 SQL（HQL）翻译为分布式计算作业执行"
+      },
+      {
+        "key": "B",
+        "text": "一个高并发低延迟的 OLTP 关系型数据库"
+      },
+      {
+        "key": "C",
+        "text": "一种消息队列中间件，用于日志采集"
+      },
+      {
+        "key": "D",
+        "text": "内存键值缓存系统，与 Redis 定位相同"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "Hive 让熟悉 SQL 的分析师能够查询 HDFS 上的海量数据：它维护表结构元数据（Metastore），将 HQL 编译为 MapReduce/Tez/Spark 作业。它面向批处理分析（OLAP），查询延迟在秒到分钟级，不支持高并发事务性读写，因此 B 错误；C 描述的是 Kafka/Flume，D 描述的是缓存系统。",
-    "tags": ["Hive", "数据仓库"],
+    "tags": [
+      "Hive",
+      "数据仓库"
+    ],
     "difficulty": "easy",
     "chapter": "mod-big-data-spark-c-3",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "sp-kp-0006"
+    ],
     "estimated_time": 2
   },
   {
@@ -119,17 +237,36 @@
     "type": "single",
     "stem": "Spark 划分 Stage 的依据是什么？",
     "options": [
-      {"key": "A", "text": "遇到宽依赖（Shuffle 依赖）就切分出新的 Stage"},
-      {"key": "B", "text": "按代码行数平均切分"},
-      {"key": "C", "text": "每个 Transformation 都是一个独立 Stage"},
-      {"key": "D", "text": "按 Executor 的数量切分"}
+      {
+        "key": "A",
+        "text": "遇到宽依赖（Shuffle 依赖）就切分出新的 Stage"
+      },
+      {
+        "key": "B",
+        "text": "按代码行数平均切分"
+      },
+      {
+        "key": "C",
+        "text": "每个 Transformation 都是一个独立 Stage"
+      },
+      {
+        "key": "D",
+        "text": "按 Executor 的数量切分"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "DAGScheduler 从最终 RDD 反向回溯血缘：窄依赖（如 map、filter，父分区只被一个子分区消费）可以流水线化合并进同一 Stage；宽依赖（如 reduceByKey、groupByKey、join 触发的 Shuffle，父分区被多个子分区消费）必须等待上游全部完成并重新分区，因此成为 Stage 边界。B、C、D 均不是划分依据。",
-    "tags": ["Spark", "调度原理"],
+    "tags": [
+      "Spark",
+      "调度原理"
+    ],
     "difficulty": "medium",
-    "chapter": "mod-big-data-spark-c-1",
-    "knowledge_points": [],
+    "chapter": "mod-big-data-spark-c-2",
+    "knowledge_points": [
+      "sp-kp-0007"
+    ],
     "estimated_time": 3
   },
   {
@@ -138,17 +275,36 @@
     "type": "single",
     "stem": "对大规模键值 RDD 做聚合时，reduceByKey 通常优于 groupByKey，核心原因是？",
     "options": [
-      {"key": "A", "text": "reduceByKey 会在 map 端先做本地合并（combine），显著减少 Shuffle 传输的数据量"},
-      {"key": "B", "text": "groupByKey 无法处理字符串类型的 key"},
-      {"key": "C", "text": "reduceByKey 不需要经过 Shuffle"},
-      {"key": "D", "text": "groupByKey 只能在单机模式下使用"}
+      {
+        "key": "A",
+        "text": "reduceByKey 会在 map 端先做本地合并（combine），显著减少 Shuffle 传输的数据量"
+      },
+      {
+        "key": "B",
+        "text": "groupByKey 无法处理字符串类型的 key"
+      },
+      {
+        "key": "C",
+        "text": "reduceByKey 不需要经过 Shuffle"
+      },
+      {
+        "key": "D",
+        "text": "groupByKey 只能在单机模式下使用"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "reduceByKey 在 Shuffle 写之前先在每个分区内对相同 key 预聚合（类似 MapReduce 的 Combiner），网络只传输局部聚合结果；groupByKey 则把所有原始值都通过网络汇集，数据量大时容易造成 Shuffle 膨胀甚至 OOM。C 错误，reduceByKey 仍是宽依赖需要 Shuffle；B、D 均为无中生有。",
-    "tags": ["Spark", "性能优化"],
+    "tags": [
+      "Spark",
+      "性能优化"
+    ],
     "difficulty": "medium",
     "chapter": "mod-big-data-spark-c-2",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "sp-kp-0007"
+    ],
     "estimated_time": 3
   },
   {
@@ -157,17 +313,37 @@
     "type": "single",
     "stem": "Spark 作业出现严重数据倾斜（个别 Task 运行远慢于其他），下列哪种手段通常无效？",
     "options": [
-      {"key": "A", "text": "对热点 key 加随机前缀做两阶段聚合"},
-      {"key": "B", "text": "小表关联大表时改用广播（Broadcast Join）避免 Shuffle"},
-      {"key": "C", "text": "只把 spark.executor.memory 调大一倍，不处理数据分布问题"},
-      {"key": "D", "text": "提高 Shuffle 并行度并对倾斜 key 单独拆分处理"}
+      {
+        "key": "A",
+        "text": "对热点 key 加随机前缀做两阶段聚合"
+      },
+      {
+        "key": "B",
+        "text": "小表关联大表时改用广播（Broadcast Join）避免 Shuffle"
+      },
+      {
+        "key": "C",
+        "text": "只把 spark.executor.memory 调大一倍，不处理数据分布问题"
+      },
+      {
+        "key": "D",
+        "text": "提高 Shuffle 并行度并对倾斜 key 单独拆分处理"
+      }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "explanation": "数据倾斜的本质是某些 key 的数据量远超其他 key，导致对应 Task 处理时间极长。仅加大内存不改变数据分布，慢 Task 依旧慢（顶多缓解 OOM）。A 的加盐两阶段聚合、B 的广播 Join 消除 Shuffle、D 的提高并行度/倾斜 key 单独处理，都是针对根因的常规倾斜治理手段。",
-    "tags": ["Spark", "数据倾斜"],
+    "tags": [
+      "Spark",
+      "数据倾斜"
+    ],
     "difficulty": "medium",
     "chapter": "mod-big-data-spark-c-3",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "sp-kp-0007",
+      "sp-kp-0013"
+    ],
     "estimated_time": 3
   },
   {
@@ -176,17 +352,37 @@
     "type": "single",
     "stem": "关于 Spark SQL 中 DataFrame 与 RDD 的关系，下列说法正确的是？",
     "options": [
-      {"key": "A", "text": "DataFrame 带有 Schema 信息，可经 Catalyst 优化器做逻辑/物理优化，通常比手写 RDD 更高效"},
-      {"key": "B", "text": "DataFrame 底层与 RDD 完全无关，是独立的执行引擎"},
-      {"key": "C", "text": "RDD API 一定比 DataFrame 快，因为更底层"},
-      {"key": "D", "text": "DataFrame 只能读取 JSON 格式的数据"}
+      {
+        "key": "A",
+        "text": "DataFrame 带有 Schema 信息，可经 Catalyst 优化器做逻辑/物理优化，通常比手写 RDD 更高效"
+      },
+      {
+        "key": "B",
+        "text": "DataFrame 底层与 RDD 完全无关，是独立的执行引擎"
+      },
+      {
+        "key": "C",
+        "text": "RDD API 一定比 DataFrame 快，因为更底层"
+      },
+      {
+        "key": "D",
+        "text": "DataFrame 只能读取 JSON 格式的数据"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "DataFrame 是带 Schema 的分布式数据集，查询会经过 Catalyst 优化器（谓词下推、列裁剪、Join 重排等）和 Tungsten 执行引擎（堆外内存、全阶段代码生成），大多数场景下优于手写 RDD 逻辑。DataFrame 最终仍编译为 RDD 执行，B 错误；C 恰恰相反，手写 RDD 得不到优化器帮助；D 错误，支持 Parquet、ORC、CSV、JDBC 等众多数据源。",
-    "tags": ["Spark SQL", "DataFrame"],
+    "tags": [
+      "Spark SQL",
+      "DataFrame"
+    ],
     "difficulty": "medium",
     "chapter": "mod-big-data-spark-c-1",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "sp-kp-0010",
+      "sp-kp-0009"
+    ],
     "estimated_time": 3
   },
   {
@@ -195,17 +391,36 @@
     "type": "single",
     "stem": "Hive 中“分区表（Partitioned Table）”的主要作用是？",
     "options": [
-      {"key": "A", "text": "按分区列把数据存放到不同目录，查询时做分区裁剪，减少扫描的数据量"},
-      {"key": "B", "text": "自动为每个分区建立 B+ 树索引加速点查"},
-      {"key": "C", "text": "把表数据强制均匀分布，彻底避免数据倾斜"},
-      {"key": "D", "text": "为表提供事务回滚能力"}
+      {
+        "key": "A",
+        "text": "按分区列把数据存放到不同目录，查询时做分区裁剪，减少扫描的数据量"
+      },
+      {
+        "key": "B",
+        "text": "自动为每个分区建立 B+ 树索引加速点查"
+      },
+      {
+        "key": "C",
+        "text": "把表数据强制均匀分布，彻底避免数据倾斜"
+      },
+      {
+        "key": "D",
+        "text": "为表提供事务回滚能力"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "分区表按分区字段（最常见如 dt=2026-07-26 的日期分区）把数据组织到独立的 HDFS 目录，查询带上分区条件时只扫描相关目录（分区裁剪），是数仓中控制扫描量的最基础手段。Hive 不为分区建 B+ 树索引（B）；分区不保证数据均匀，倾斜要靠分桶/加盐等手段（C）；事务能力与分区无关（D）。",
-    "tags": ["Hive", "分区表"],
+    "tags": [
+      "Hive",
+      "分区表"
+    ],
     "difficulty": "medium",
-    "chapter": "mod-big-data-spark-c-2",
-    "knowledge_points": [],
+    "chapter": "mod-big-data-spark-c-3",
+    "knowledge_points": [
+      "sp-kp-0006"
+    ],
     "estimated_time": 3
   },
   {
@@ -214,17 +429,37 @@
     "type": "single",
     "stem": "YARN 中负责单个应用的资源申请与任务调度的组件是？",
     "options": [
-      {"key": "A", "text": "ApplicationMaster"},
-      {"key": "B", "text": "ResourceManager"},
-      {"key": "C", "text": "DataNode"},
-      {"key": "D", "text": "SecondaryNameNode"}
+      {
+        "key": "A",
+        "text": "ApplicationMaster"
+      },
+      {
+        "key": "B",
+        "text": "ResourceManager"
+      },
+      {
+        "key": "C",
+        "text": "DataNode"
+      },
+      {
+        "key": "D",
+        "text": "SecondaryNameNode"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "YARN 采用双层调度：全局的 ResourceManager 负责整个集群的资源仲裁与分配；而每个应用启动时会先拉起一个 ApplicationMaster（如 Spark on YARN cluster 模式下 Driver 运行于 AM），由它向 RM 申请 Container 并跟踪本应用内的任务执行。DataNode 是 HDFS 存储节点；SecondaryNameNode 只协助 NameNode 合并元数据镜像，均与应用级调度无关。",
-    "tags": ["YARN", "Hadoop"],
+    "tags": [
+      "YARN",
+      "Hadoop"
+    ],
     "difficulty": "medium",
-    "chapter": "mod-big-data-spark-c-3",
-    "knowledge_points": [],
+    "chapter": "mod-big-data-spark-c-1",
+    "knowledge_points": [
+      "sp-kp-0005",
+      "sp-kp-0002"
+    ],
     "estimated_time": 3
   },
   {
@@ -233,17 +468,36 @@
     "type": "single",
     "stem": "以下 Spark SQL 查询存在性能隐患，最主要的问题是？\n```sql\nSELECT * FROM logs\nWHERE substr(dt, 1, 7) = '2026-07'\n```\n（logs 为按 dt 字符串分区的大表）",
     "options": [
-      {"key": "A", "text": "对分区列套用函数导致无法分区裁剪，会扫描全部分区"},
-      {"key": "B", "text": "SELECT * 语法在 Spark SQL 中不被支持"},
-      {"key": "C", "text": "字符串比较在分布式系统中无法执行"},
-      {"key": "D", "text": "WHERE 子句必须写在 SELECT 之前"}
+      {
+        "key": "A",
+        "text": "对分区列套用函数导致无法分区裁剪，会扫描全部分区"
+      },
+      {
+        "key": "B",
+        "text": "SELECT * 语法在 Spark SQL 中不被支持"
+      },
+      {
+        "key": "C",
+        "text": "字符串比较在分布式系统中无法执行"
+      },
+      {
+        "key": "D",
+        "text": "WHERE 子句必须写在 SELECT 之前"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "对分区列 dt 使用 substr 函数后，优化器通常无法将条件下推为分区过滤，导致扫描全部分区。正确写法是范围条件：WHERE dt >= '2026-07-01' AND dt < '2026-08-01'，这样能精准裁剪出 7 月的分区。此外 SELECT * 读取全部列也不利于列裁剪（列式存储优势被浪费），但最主要的问题是分区裁剪失效。B、C、D 均为语法层面的错误说法。",
-    "tags": ["Spark SQL", "性能优化"],
+    "tags": [
+      "Spark SQL",
+      "性能优化"
+    ],
     "difficulty": "hard",
-    "chapter": "mod-big-data-spark-c-1",
-    "knowledge_points": [],
+    "chapter": "mod-big-data-spark-c-3",
+    "knowledge_points": [
+      "sp-kp-0010"
+    ],
     "estimated_time": 4
   },
   {
@@ -252,17 +506,36 @@
     "type": "single",
     "stem": "Spark 中 cache() 与 checkpoint() 的区别，下列说法正确的是？",
     "options": [
-      {"key": "A", "text": "cache 保留血缘、数据丢失后可重算；checkpoint 把数据写入可靠存储并切断血缘"},
-      {"key": "B", "text": "两者完全等价，只是方法名不同"},
-      {"key": "C", "text": "checkpoint 只把数据存在 Executor 内存中，速度比 cache 快"},
-      {"key": "D", "text": "cache 会切断 RDD 血缘，checkpoint 则保留血缘"}
+      {
+        "key": "A",
+        "text": "cache 保留血缘、数据丢失后可重算；checkpoint 把数据写入可靠存储并切断血缘"
+      },
+      {
+        "key": "B",
+        "text": "两者完全等价，只是方法名不同"
+      },
+      {
+        "key": "C",
+        "text": "checkpoint 只把数据存在 Executor 内存中，速度比 cache 快"
+      },
+      {
+        "key": "D",
+        "text": "cache 会切断 RDD 血缘，checkpoint 则保留血缘"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "cache/persist 将数据保存在 Executor 内存（或磁盘），血缘保留，分区丢失时可依血缘重算，属于性能优化手段；checkpoint 将 RDD 物化到 HDFS 等可靠存储并截断血缘，用于血缘过长或需要容错保障的场景（如迭代算法、Spark Streaming 状态）。D 把两者说反了；B、C 明显错误。",
-    "tags": ["Spark", "容错机制"],
+    "tags": [
+      "Spark",
+      "容错机制"
+    ],
     "difficulty": "hard",
     "chapter": "mod-big-data-spark-c-2",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "sp-kp-0007"
+    ],
     "estimated_time": 4
   },
   {
@@ -271,17 +544,39 @@
     "type": "multiple",
     "stem": "下列哪些 Spark 算子会触发 Shuffle（宽依赖）？（多选）",
     "options": [
-      {"key": "A", "text": "reduceByKey"},
-      {"key": "B", "text": "repartition"},
-      {"key": "C", "text": "map"},
-      {"key": "D", "text": "join（未广播的两个大 RDD 关联）"}
+      {
+        "key": "A",
+        "text": "reduceByKey"
+      },
+      {
+        "key": "B",
+        "text": "repartition"
+      },
+      {
+        "key": "C",
+        "text": "map"
+      },
+      {
+        "key": "D",
+        "text": "join（未广播的两个大 RDD 关联）"
+      }
     ],
-    "answer": ["A", "B", "D"],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
     "explanation": "reduceByKey 需按 key 重新分布数据、repartition 显式重新分区、普通 join 需把相同 key 的记录汇聚到同一分区，三者都产生宽依赖触发 Shuffle。map 是逐元素窄依赖转换，不改变分区归属，不触发 Shuffle。附注：coalesce 缩减分区数且 shuffle=false 时也不触发 Shuffle。",
-    "tags": ["Spark", "Shuffle"],
+    "tags": [
+      "Spark",
+      "Shuffle"
+    ],
     "difficulty": "medium",
-    "chapter": "mod-big-data-spark-c-3",
-    "knowledge_points": [],
+    "chapter": "mod-big-data-spark-c-2",
+    "knowledge_points": [
+      "sp-kp-0007",
+      "sp-kp-0014"
+    ],
     "estimated_time": 3
   },
   {
@@ -290,17 +585,38 @@
     "type": "multiple",
     "stem": "关于 HDFS 副本机制与容错，下列说法正确的有？（多选）",
     "options": [
-      {"key": "A", "text": "默认副本因子为 3，经典放置策略会兼顾本机架与跨机架的均衡"},
-      {"key": "B", "text": "DataNode 通过心跳向 NameNode 汇报状态，超时未心跳会被标记为失效"},
-      {"key": "C", "text": "某 DataNode 宕机后，其上的数据一定永久丢失且无法恢复"},
-      {"key": "D", "text": "NameNode 检测到副本数不足时，会调度其他 DataNode 补齐副本"}
+      {
+        "key": "A",
+        "text": "默认副本因子为 3，经典放置策略会兼顾本机架与跨机架的均衡"
+      },
+      {
+        "key": "B",
+        "text": "DataNode 通过心跳向 NameNode 汇报状态，超时未心跳会被标记为失效"
+      },
+      {
+        "key": "C",
+        "text": "某 DataNode 宕机后，其上的数据一定永久丢失且无法恢复"
+      },
+      {
+        "key": "D",
+        "text": "NameNode 检测到副本数不足时，会调度其他 DataNode 补齐副本"
+      }
     ],
-    "answer": ["A", "B", "D"],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
     "explanation": "HDFS 默认 3 副本，放置策略兼顾写入性能与机架级容错（如一副本在本地节点、一副本在同机架另一节点、一副本在其他机架）；DataNode 依靠周期心跳与块汇报维持存活状态；副本不足时 NameNode 自动触发复制补齐。因此 C 错误——只要其他副本存活，数据不会丢失，这正是副本机制的意义。",
-    "tags": ["HDFS", "容错机制"],
+    "tags": [
+      "HDFS",
+      "容错机制"
+    ],
     "difficulty": "medium",
     "chapter": "mod-big-data-spark-c-1",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "sp-kp-0003"
+    ],
     "estimated_time": 3
   },
   {
@@ -309,17 +625,38 @@
     "type": "multiple",
     "stem": "以下哪些属于 Spark 性能调优的合理实践？（多选）",
     "options": [
-      {"key": "A", "text": "对被多个 Action 重复使用的 RDD/DataFrame 进行 cache 或 persist"},
-      {"key": "B", "text": "小维表与大事实表关联时使用 Broadcast Join"},
-      {"key": "C", "text": "把所有数据无条件 collect 到 Driver 端再用单机循环处理"},
-      {"key": "D", "text": "使用 Parquet 等列式存储格式并只选取需要的列"}
+      {
+        "key": "A",
+        "text": "对被多个 Action 重复使用的 RDD/DataFrame 进行 cache 或 persist"
+      },
+      {
+        "key": "B",
+        "text": "小维表与大事实表关联时使用 Broadcast Join"
+      },
+      {
+        "key": "C",
+        "text": "把所有数据无条件 collect 到 Driver 端再用单机循环处理"
+      },
+      {
+        "key": "D",
+        "text": "使用 Parquet 等列式存储格式并只选取需要的列"
+      }
     ],
-    "answer": ["A", "B", "D"],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
     "explanation": "A 避免同一血缘被多次重算；B 把小表广播到各 Executor，消除大表 Shuffle，是最有效的 Join 优化之一；D 列式存储配合列裁剪、谓词下推可大幅减少 IO。C 是反模式：collect 会把分布式数据全部拉到 Driver，既丧失并行性又极易导致 Driver OOM。",
-    "tags": ["Spark", "性能优化"],
+    "tags": [
+      "Spark",
+      "性能优化"
+    ],
     "difficulty": "medium",
     "chapter": "mod-big-data-spark-c-2",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "sp-kp-0007"
+    ],
     "estimated_time": 3
   },
   {
@@ -328,17 +665,40 @@
     "type": "multiple",
     "stem": "关于 Spark on YARN 的 client 与 cluster 两种部署模式，下列说法正确的有？（多选）",
     "options": [
-      {"key": "A", "text": "cluster 模式下 Driver 运行在 YARN 集群的 ApplicationMaster 中"},
-      {"key": "B", "text": "client 模式下 Driver 运行在提交作业的客户端进程中，便于交互式调试"},
-      {"key": "C", "text": "生产环境的批处理作业通常推荐 cluster 模式，避免客户端断连导致作业失败"},
-      {"key": "D", "text": "两种模式下 Executor 都运行在客户端本地机器上"}
+      {
+        "key": "A",
+        "text": "cluster 模式下 Driver 运行在 YARN 集群的 ApplicationMaster 中"
+      },
+      {
+        "key": "B",
+        "text": "client 模式下 Driver 运行在提交作业的客户端进程中，便于交互式调试"
+      },
+      {
+        "key": "C",
+        "text": "生产环境的批处理作业通常推荐 cluster 模式，避免客户端断连导致作业失败"
+      },
+      {
+        "key": "D",
+        "text": "两种模式下 Executor 都运行在客户端本地机器上"
+      }
     ],
-    "answer": ["A", "B", "C"],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
     "explanation": "client 模式：Driver 在提交机上，日志直接可见，适合 spark-shell/调试，但提交机退出作业即失败；cluster 模式：Driver 随 AM 运行在集群内，与客户端解耦，适合生产定时任务。无论哪种模式，Executor 都由 YARN 在集群 NodeManager 上以 Container 形式启动，绝不在客户端本地，故 D 错误。",
-    "tags": ["Spark", "YARN", "部署模式"],
+    "tags": [
+      "Spark",
+      "YARN",
+      "部署模式"
+    ],
     "difficulty": "hard",
     "chapter": "mod-big-data-spark-c-3",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "sp-kp-0007",
+      "sp-kp-0005"
+    ],
     "estimated_time": 4
   },
   {
@@ -347,12 +707,19 @@
     "type": "judge",
     "stem": "判断：HDFS 适合存储海量大文件做批处理分析，但不适合存储大量小文件，因为每个文件的元数据都会占用 NameNode 内存。",
     "options": [],
-    "answer": ["T"],
+    "answer": [
+      "T"
+    ],
     "explanation": "正确。NameNode 把整个文件系统的元数据（文件、目录、块信息，每条约 150 字节量级）常驻内存，千万级小文件会迅速耗尽 NameNode 内存并拖慢元数据操作；同时小文件也导致大量低效的小 Map 任务。治理手段包括合并小文件、使用 HAR/SequenceFile/CombineFileInputFormat 等。",
-    "tags": ["HDFS", "小文件问题"],
+    "tags": [
+      "HDFS",
+      "小文件问题"
+    ],
     "difficulty": "easy",
     "chapter": "mod-big-data-spark-c-1",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "sp-kp-0003"
+    ],
     "estimated_time": 1
   },
   {
@@ -361,12 +728,19 @@
     "type": "judge",
     "stem": "判断：Spark 只能运行在 YARN 集群上，无法以其他任何方式部署。",
     "options": [],
-    "answer": ["F"],
+    "answer": [
+      "F"
+    ],
     "explanation": "错误。Spark 支持多种运行模式：本地模式（local[*]，开发调试）、Standalone 自带集群管理器、YARN、Kubernetes（自 2.3 起支持并已成为主流选择之一），早期还支持 Mesos（现已弃用）。资源管理层是可插拔的，这正是 Spark 架构解耦设计的体现。",
-    "tags": ["Spark", "部署模式"],
+    "tags": [
+      "Spark",
+      "部署模式"
+    ],
     "difficulty": "easy",
-    "chapter": "mod-big-data-spark-c-2",
-    "knowledge_points": [],
+    "chapter": "mod-big-data-spark-c-1",
+    "knowledge_points": [
+      "sp-kp-0007"
+    ],
     "estimated_time": 1
   },
   {
@@ -375,12 +749,20 @@
     "type": "judge",
     "stem": "判断：Spark 的 RDD 是不可变（immutable）的，对 RDD 的转换操作不会修改原 RDD，而是生成新的 RDD。",
     "options": [],
-    "answer": ["T"],
+    "answer": [
+      "T"
+    ],
     "explanation": "正确。RDD 一旦创建内容不可变，map、filter 等转换都返回新 RDD 并记录父子血缘关系。不可变性是 Spark 容错设计的基石：分区丢失时可以沿血缘从父 RDD 确定性地重算，而无需数据多副本复制，也天然避免了并发修改问题。",
-    "tags": ["Spark", "RDD"],
+    "tags": [
+      "Spark",
+      "RDD"
+    ],
     "difficulty": "easy",
     "chapter": "mod-big-data-spark-c-3",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "sp-kp-0007",
+      "sp-kp-0008"
+    ],
     "estimated_time": 1
   },
   {
@@ -389,12 +771,19 @@
     "type": "judge",
     "stem": "判断：Hive 的 ORDER BY 在严格模式下要求配合 LIMIT 使用，因为它会把全部结果汇聚到单个 Reducer 做全局排序。",
     "options": [],
-    "answer": ["T"],
+    "answer": [
+      "T"
+    ],
     "explanation": "正确。Hive 的 ORDER BY 保证全局有序，实现方式是所有数据进入一个 Reducer，数据量大时极易成为瓶颈甚至跑不出来，因此严格模式要求必须带 LIMIT。若只需各 Reducer 内部有序可用 SORT BY，配合 DISTRIBUTE BY 控制分发；CLUSTER BY 则是两者同列时的简写。",
-    "tags": ["Hive", "SQL优化"],
+    "tags": [
+      "Hive",
+      "SQL优化"
+    ],
     "difficulty": "medium",
     "chapter": "mod-big-data-spark-c-1",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "sp-kp-0006"
+    ],
     "estimated_time": 2
   },
   {
@@ -403,12 +792,19 @@
     "type": "short",
     "stem": "Spark 中，把一个较小的数据集完整分发到每个 Executor、从而让大表免于 Shuffle 的 Join 优化机制叫什么 Join？（英文名或中文名均可）",
     "options": [],
-    "answer": ["Broadcast Join|广播Join|广播连接|BroadcastHashJoin|Broadcast Hash Join|MapJoin|Map Join|broadcast join"],
+    "answer": [
+      "Broadcast Join|广播Join|广播连接|BroadcastHashJoin|Broadcast Hash Join|MapJoin|Map Join|broadcast join"
+    ],
     "explanation": "答案：Broadcast Join（广播 Join，Hive 中对应 MapJoin）。Driver 把小表数据以广播变量形式发送到每个 Executor，与大表分区在本地做哈希关联，大表完全不需要 Shuffle。Spark SQL 中由 spark.sql.autoBroadcastJoinThreshold（默认 10MB）自动触发，也可用 broadcast() 提示强制广播。",
-    "tags": ["Spark", "性能优化"],
+    "tags": [
+      "Spark",
+      "性能优化"
+    ],
     "difficulty": "medium",
     "chapter": "mod-big-data-spark-c-2",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "sp-kp-0007"
+    ],
     "estimated_time": 2
   },
   {
@@ -417,12 +813,19 @@
     "type": "short",
     "stem": "Spark 中记录 RDD 之间依赖关系、使得丢失分区可以被重新计算出来的机制称为什么？（中文两个字或英文单词）",
     "options": [],
-    "answer": ["血缘|血统|Lineage|lineage|血缘关系"],
+    "answer": [
+      "血缘|血统|Lineage|lineage|血缘关系"
+    ],
     "explanation": "答案：血缘（Lineage）。每个 RDD 记录它由哪些父 RDD 经过何种转换得到，形成有向无环图。当某个分区因节点故障丢失时，Spark 沿血缘找到仍存活的祖先数据，仅重算丢失分区涉及的路径，实现低成本容错。血缘过长时可用 checkpoint 截断以避免重算链过深。",
-    "tags": ["Spark", "容错机制"],
+    "tags": [
+      "Spark",
+      "容错机制"
+    ],
     "difficulty": "hard",
     "chapter": "mod-big-data-spark-c-3",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "sp-kp-0007"
+    ],
     "estimated_time": 3
   }
 ]

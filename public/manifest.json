@@ -1,6 +1,7 @@
 {
-  "short_name": "OpenSkill Module",
-  "name": "OpenSkill Galaxy — 学习自测模块",
+  "short_name": "大数据与Spark基础",
+  "name": "OpenSkill Galaxy — 大数据与Spark基础",
+  "description": "面向数据工程大数据入门和AI数据平台学习者的HadoopHDFSMapReduceHiveSparkRDDDataFrameSparkSQL批处理性能优化与项目实战。",
   "icons": [
     {
       "src": "favicon.svg",
@@ -8,9 +9,10 @@
       "sizes": "any"
     }
   ],
-  "start_url": ".",
-  "background_color": "#fbfbfd",
-  "theme_color": "#4f46e5",
+  "start_url": "/module-big-data-spark/",
+  "scope": "/module-big-data-spark/",
+  "background_color": "#f4f5fa",
+  "theme_color": "#3039c9",
   "display": "standalone",
   "orientation": "portrait"
 }
